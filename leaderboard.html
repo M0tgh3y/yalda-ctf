@@ -313,7 +313,7 @@
           <span class="dot"></span>
           <span id="last-updated">در حال دریافت اطلاعات...</span>
         </div>
-        <input type="text" id="search-input" class="search-box" placeholder="🔍 جستجوی نام یا آیدی تلگرام..." />
+        <input type="text" id="search-input" class="search-box" placeholder="🔍 جستجوی نام یا شماره دانشجویی..." />
       </div>
 
       <div class="table-wrap">
@@ -323,7 +323,6 @@
               <th>رتبه</th>
               <th>نام شکارچی</th>
               <th>شماره دانشجویی</th>
-              <th>آیدی تلگرام</th>
               <th>زمان خالص</th>
               <th>راهنمایی</th>
               <th>امتیاز نهایی</th>
@@ -386,7 +385,6 @@
         if (!q) return true;
         return (
           String(e.name || '').toLowerCase().includes(q) ||
-          String(e.telegram || '').toLowerCase().includes(q) ||
           String(e.studentId || '').toLowerCase().includes(q)
         );
       });
@@ -412,7 +410,6 @@
             <td><strong>${medal}</strong></td>
             <td><strong>${esc(e.name)}</strong></td>
             <td class="mono">${esc(e.studentId)}</td>
-            <td class="mono">${esc(e.telegram)}</td>
             <td class="mono">${fmtSec(e.elapsedSec)}</td>
             <td>${hBadge}</td>
             <td class="mono" style="color:var(--gold); font-weight:800;">${fmtSec(e.effectiveSec)}</td>
