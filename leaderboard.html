@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جدول رده‌بندی زنده — پرونده انار گمشده</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-night: #0b0e14;
+      --panel: rgba(17, 22, 34, 0.92);
+      --crimson: #d90429;
+      --crimson-bright: #ef233c;
+      --emerald: #52b788;
+      --gold: #ffb703;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-gold: rgba(255, 183, 3, 0.28);
+      --font-sans: 'Vazirmatn', 'IRANSans', 'Segoe UI', Tahoma, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px 14px 56px;
+      min-height: 100vh;
+      background-color: var(--bg-night);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(217, 4, 41, 0.14), transparent 38%),
+        radial-gradient(circle at 88% 15%, rgba(27, 67, 50, 0.24), transparent 40%),
+        linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.7;
+    }
+
+    .shell {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: var(--panel);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 16px 45px rgba(0, 0, 0, 0.48);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--crimson), #7a0217);
+      border: 1px solid rgba(255, 183, 3, 0.45);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .subtitle {
+      margin: 2px 0 0;
+      font-size: 0.84rem;
+      color: var(--gold);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      font-family: var(--font-sans);
+      border: none;
+      border-radius: 11px;
+      padding: 9px 15px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #e09f00);
+      color: #0b0e14;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.07);
+      color: #fff;
+      border: 1px solid var(--border);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .stat-val {
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin-top: 2px;
+      color: #fff;
+    }
+
+    .board-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    .board-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .search-box {
+      background: #07090d;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 9px 12px;
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      min-width: 230px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--gold);
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.8rem;
+      color: var(--emerald);
+      background: rgba(82, 183, 136, 0.12);
+      border: 1px solid rgba(82, 183, 136, 0.3);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    th {
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 0.84rem;
+      background: rgba(255, 183, 3, 0.05);
+    }
+
+    tr.top-1 td { background: rgba(255, 183, 3, 0.09); }
+    tr.top-2 td { background: rgba(148, 163, 184, 0.07); }
+    tr.top-3 td { background: rgba(217, 119, 6, 0.07); }
+
+    .mono {
+      font-family: var(--font-mono);
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .hint-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .hint-zero {
+      background: rgba(82, 183, 136, 0.16);
+      color: #a7f3d0;
+    }
+
+    .hint-some {
+      background: rgba(255, 183, 3, 0.14);
+      color: #fde68a;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 38px 16px;
+      color: var(--muted);
+    }
+
+    .meta-footer {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="hero">
+      <div class="brand">
+        <div class="brand-icon">🏆</div>
+        <div>
+          <h1>جدول رده‌بندی — پرونده انار گمشده</h1>
+          <p class="subtitle">انجمن علمی علوم کامپیوتر | رتبه‌بندی تاییدشده شب یلدا</p>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a href="./index.html" class="btn btn-ghost">🎮 ورود به بازی</a>
+        <button type="button" class="btn btn-gold" id="btn-refresh">🔄 به‌روزرسانی</button>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">تعداد برندگان تاییدشده</div>
+        <div class="stat-val" id="stat-count">0 نفر</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">سریع‌ترین زمان کل</div>
+        <div class="stat-val mono" id="stat-best" style="color:var(--gold);">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">فرمول امتیاز نهایی</div>
+        <div class="stat-val" id="stat-rule" style="font-size:0.95rem; color:var(--emerald);">زمان کل + جریمه راهنمایی</div>
+      </div>
+    </section>
+
+    <main class="board-card">
+      <div class="board-toolbar">
+        <div class="live-pill">
+          <span class="dot"></span>
+          <span id="last-updated">در حال دریافت اطلاعات...</span>
+        </div>
+        <input type="text" id="search-input" class="search-box" placeholder="🔍 جستجوی نام یا آیدی تلگرام..." />
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>رتبه</th>
+              <th>نام شکارچی</th>
+              <th>شماره دانشجویی</th>
+              <th>آیدی تلگرام</th>
+              <th>زمان خالص</th>
+              <th>راهنمایی</th>
+              <th>امتیاز نهایی</th>
+            </tr>
+          </thead>
+          <tbody id="board-tbody"></tbody>
+        </table>
+      </div>
+      <div class="empty-state" id="empty-state" style="display:none;">
+        🌙 هنوز هیچ شرکت‌کننده‌ای مراحل را کامل نکرده یا نتیجه ثبت نشده است.<br />
+        به محض ارسال و تایید کدهای <code>YALDA-...</code> توسط ادمین، این جدول به‌روزرسانی می‌شود!
+      </div>
+
+      <div class="meta-footer">
+        <span>به‌روزرسانی خودکار هر ۳۰ ثانیه فعال است</span>
+        <span>تمامی رکوردها با امضای رمزنگاری‌شده تایید می‌شوند</span>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let boardData = { penaltyMinutes: 5, updatedAt: null, entries: [] };
+
+    function fmtSec(sec) {
+      const s = Math.max(0, Math.floor(Number(sec) || 0));
+      const hh = String(Math.floor(s / 3600)).padStart(2, '0');
+      const mm = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+      const ss = String(s % 60).padStart(2, '0');
+      return `${hh}:${mm}:${ss}`;
+    }
+
+    function esc(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function renderBoard() {
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      const tbody = document.getElementById('board-tbody');
+      const emptyEl = document.getElementById('empty-state');
+      const entries = Array.isArray(boardData.entries) ? boardData.entries : [];
+
+      document.getElementById('stat-count').textContent = `${entries.length} نفر`;
+      document.getElementById('stat-best').textContent = entries.length > 0 ? fmtSec(entries[0].effectiveSec) : '—';
+      const pm = Number(boardData.penaltyMinutes || 0);
+      document.getElementById('stat-rule').textContent =
+        pm > 0 ? `زمان کل + ${pm} دقیقه جریمه هر راهنمایی` : 'سریع‌ترین زمان کل';
+
+      if (boardData.updatedAt) {
+        const dt = new Date(boardData.updatedAt);
+        const timeStr = isNaN(dt.getTime()) ? boardData.updatedAt : dt.toLocaleTimeString('fa-IR');
+        document.getElementById('last-updated').textContent = `آخرین بروزرسانی: ${timeStr}`;
+      } else {
+        document.getElementById('last-updated').textContent = 'آماده ثبت رکوردها';
+      }
+
+      const filtered = entries.filter((e) => {
+        if (!q) return true;
+        return (
+          String(e.name || '').toLowerCase().includes(q) ||
+          String(e.telegram || '').toLowerCase().includes(q) ||
+          String(e.studentId || '').toLowerCase().includes(q)
+        );
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        emptyEl.style.display = 'block';
+        return;
+      }
+
+      emptyEl.style.display = 'none';
+      tbody.innerHTML = filtered.map((e) => {
+        const r = Number(e.rank || 0);
+        const medal = r === 1 ? '🥇 ۱' : r === 2 ? '🥈 ۲' : r === 3 ? '🥉 ۳' : String(r);
+        const rowCls = r <= 3 ? `top-${r}` : '';
+        const hCount = Number(e.hintsUsed || 0);
+        const hBadge = hCount === 0
+          ? '<span class="hint-badge hint-zero">بدون راهنمایی</span>'
+          : `<span class="hint-badge hint-some">${hCount} عدد</span>`;
+
+        return `
+          <tr class="${rowCls}">
+            <td><strong>${medal}</strong></td>
+            <td><strong>${esc(e.name)}</strong></td>
+            <td class="mono">${esc(e.studentId)}</td>
+            <td class="mono">${esc(e.telegram)}</td>
+            <td class="mono">${fmtSec(e.elapsedSec)}</td>
+            <td>${hBadge}</td>
+            <td class="mono" style="color:var(--gold); font-weight:800;">${fmtSec(e.effectiveSec)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function fetchLeaderboard() {
+      try {
+        const res = await fetch('./winners.json?v=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        boardData = await res.json();
+        renderBoard();
+      } catch (_) {
+        document.getElementById('last-updated').textContent = 'در انتظار فایل winners.json';
+      }
+    }
+
+    document.getElementById('btn-refresh').addEventListener('click', fetchLeaderboard);
+    document.getElementById('search-input').addEventListener('input', renderBoard);
+
+    fetchLeaderboard();
+    setInterval(fetchLeaderboard, 30000);
+  </script>
+</body>
+</html>
