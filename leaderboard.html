@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>جدول رده‌بندی زنده — پرونده انار گمشده</title>
+  <title>جدول رده‌بندی زنده — عملیات کلید گمشده — شکار سرنخ یلدایی</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
@@ -41,10 +41,7 @@
       line-height: 1.7;
     }
 
-    .shell {
-      max-width: 960px;
-      margin: 0 auto;
-    }
+    .shell { max-width: 960px; margin: 0 auto; }
 
     .hero {
       background: var(--panel);
@@ -60,11 +57,7 @@
       box-shadow: 0 16px 45px rgba(0, 0, 0, 0.48);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; }
 
     .brand-icon {
       width: 48px;
@@ -78,25 +71,10 @@
       flex-shrink: 0;
     }
 
-    h1 {
-      margin: 0;
-      font-size: 1.3rem;
-      font-weight: 900;
-      color: #fff;
-    }
+    h1 { margin: 0; font-size: 1.3rem; font-weight: 900; color: #fff; }
+    .subtitle { margin: 2px 0 0; font-size: 0.84rem; color: var(--gold); }
 
-    .subtitle {
-      margin: 2px 0 0;
-      font-size: 0.84rem;
-      color: var(--gold);
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 
     .btn {
       font-family: var(--font-sans);
@@ -112,16 +90,8 @@
       gap: 6px;
     }
 
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold), #e09f00);
-      color: #0b0e14;
-    }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.07);
-      color: #fff;
-      border: 1px solid var(--border);
-    }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), #e09f00); color: #0b0e14; }
+    .btn-ghost { background: rgba(255, 255, 255, 0.07); color: #fff; border: 1px solid var(--border); }
 
     .stats-grid {
       display: grid;
@@ -137,17 +107,8 @@
       padding: 14px 16px;
     }
 
-    .stat-label {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .stat-val {
-      font-size: 1.25rem;
-      font-weight: 900;
-      margin-top: 2px;
-      color: #fff;
-    }
+    .stat-label { font-size: 0.8rem; color: var(--muted); }
+    .stat-val { font-size: 1.25rem; font-weight: 900; margin-top: 2px; color: #fff; }
 
     .board-card {
       background: var(--panel);
@@ -178,9 +139,7 @@
       outline: none;
     }
 
-    .search-box:focus {
-      border-color: var(--gold);
-    }
+    .search-box:focus { border-color: var(--gold); }
 
     .live-pill {
       display: inline-flex;
@@ -207,15 +166,9 @@
       50% { opacity: 0.35; transform: scale(0.8); }
     }
 
-    .table-wrap {
-      overflow-x: auto;
-    }
+    .table-wrap { overflow-x: auto; }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
 
     th, td {
       padding: 12px 10px;
@@ -224,46 +177,19 @@
       white-space: nowrap;
     }
 
-    th {
-      color: var(--gold);
-      font-weight: 800;
-      font-size: 0.84rem;
-      background: rgba(255, 183, 3, 0.05);
-    }
+    th { color: var(--gold); font-weight: 800; font-size: 0.84rem; background: rgba(255, 183, 3, 0.05); }
 
     tr.top-1 td { background: rgba(255, 183, 3, 0.09); }
     tr.top-2 td { background: rgba(148, 163, 184, 0.07); }
     tr.top-3 td { background: rgba(217, 119, 6, 0.07); }
 
-    .mono {
-      font-family: var(--font-mono);
-      direction: ltr;
-      unicode-bidi: isolate;
-    }
+    .mono { font-family: var(--font-mono); direction: ltr; unicode-bidi: isolate; }
 
-    .hint-badge {
-      display: inline-block;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
+    .hint-badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+    .hint-zero { background: rgba(82, 183, 136, 0.16); color: #a7f3d0; }
+    .hint-some { background: rgba(255, 183, 3, 0.14); color: #fde68a; }
 
-    .hint-zero {
-      background: rgba(82, 183, 136, 0.16);
-      color: #a7f3d0;
-    }
-
-    .hint-some {
-      background: rgba(255, 183, 3, 0.14);
-      color: #fde68a;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 38px 16px;
-      color: var(--muted);
-    }
+    .empty-state { text-align: center; padding: 38px 16px; color: var(--muted); }
 
     .meta-footer {
       margin-top: 14px;
@@ -282,7 +208,7 @@
       <div class="brand">
         <div class="brand-icon">🏆</div>
         <div>
-          <h1>جدول رده‌بندی — پرونده انار گمشده</h1>
+          <h1>جدول رده‌بندی — عملیات کلید گمشده — شکار سرنخ یلدایی</h1>
           <p class="subtitle">انجمن علمی علوم کامپیوتر | رتبه‌بندی تاییدشده شب یلدا</p>
         </div>
       </div>
@@ -332,18 +258,19 @@
         </table>
       </div>
       <div class="empty-state" id="empty-state" style="display:none;">
-        🌙 هنوز هیچ شرکت‌کننده‌ای مراحل را کامل نکرده یا نتیجه ثبت نشده است.<br />
-        به محض ارسال و تایید کدهای <code>YALDA-...</code> توسط ادمین، این جدول به‌روزرسانی می‌شود!
+        🌙 هنوز هیچ شرکت‌کننده‌ای مراحل را کامل نکرده است.<br />
+        به محض اتمام مرحله ۱۰ توسط اولین شکارچی، رتبه‌ها به‌صورت خودکار اینجا ظاهر می‌شوند!
       </div>
 
       <div class="meta-footer">
-        <span>به‌روزرسانی خودکار هر ۳۰ ثانیه فعال است</span>
+        <span>به‌روزرسانی خودکار هر ۲۰ ثانیه فعال است</span>
         <span>تمامی رکوردها با امضای رمزنگاری‌شده تایید می‌شوند</span>
       </div>
     </main>
   </div>
 
   <script>
+    const LEADERBOARD_API_URL = "https://yalda-leaderboard.mot13832004.workers.dev";
     let boardData = { penaltyMinutes: 5, updatedAt: null, entries: [] };
 
     function fmtSec(sec) {
@@ -419,13 +346,25 @@
     }
 
     async function fetchLeaderboard() {
+      const apiBase = (LEADERBOARD_API_URL || '').replace(/\/+$/, '');
+      const endpoint = apiBase ? `${apiBase}/leaderboard?v=${Date.now()}` : `./winners.json?v=${Date.now()}`;
       try {
-        const res = await fetch('./winners.json?v=' + Date.now(), { cache: 'no-store' });
+        const res = await fetch(endpoint, { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         boardData = await res.json();
         renderBoard();
       } catch (_) {
-        document.getElementById('last-updated').textContent = 'در انتظار فایل winners.json';
+        if (apiBase) {
+          try {
+            const fallback = await fetch(`./winners.json?v=${Date.now()}`, { cache: 'no-store' });
+            if (fallback.ok) {
+              boardData = await fallback.json();
+              renderBoard();
+              return;
+            }
+          } catch (_) {}
+        }
+        document.getElementById('last-updated').textContent = 'در انتظار اتصال به سرور لیدربورد...';
       }
     }
 
@@ -433,7 +372,7 @@
     document.getElementById('search-input').addEventListener('input', renderBoard);
 
     fetchLeaderboard();
-    setInterval(fetchLeaderboard, 30000);
+    setInterval(fetchLeaderboard, 20000);
   </script>
 </body>
 </html>
