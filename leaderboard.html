@@ -224,12 +224,12 @@
         <div class="stat-val" id="stat-count">0 نفر</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">سریع‌ترین زمان کل</div>
+        <div class="stat-label">بالاترین نمره</div>
         <div class="stat-val mono" id="stat-best" style="color:var(--gold);">—</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">فرمول امتیاز نهایی</div>
-        <div class="stat-val" id="stat-rule" style="font-size:0.95rem; color:var(--emerald);">زمان کل + جریمه راهنمایی</div>
+        <div class="stat-label">فرمول نمره‌دهی (از ۱۰۰)</div>
+        <div class="stat-val" id="stat-rule" style="font-size:0.86rem; color:var(--emerald);">۱۰۰ − (دقیقه × ۰.۶) − (هر راهنمایی ۳ نمره)</div>
       </div>
     </section>
 
@@ -251,7 +251,7 @@
               <th>شماره دانشجویی</th>
               <th>زمان خالص</th>
               <th>راهنمایی</th>
-              <th>امتیاز نهایی</th>
+              <th>نمره از ۱۰۰</th>
             </tr>
           </thead>
           <tbody id="board-tbody"></tbody>
@@ -288,17 +288,31 @@
         .replace(/>/g, '&gt;');
     }
 
+    function calcScore100(elapsedSec, hintsUsed) {
+      const mins = Math.max(0, Number(elapsedSec) || 0) / 60;
+      const h = Math.max(0, Number(hintsUsed) || 0);
+      const timeDeduct = Math.min(40, mins * 0.6);
+      const hintDeduct = h * 3;
+      const raw = Math.max(10, 100 - timeDeduct - hintDeduct);
+      return Math.round(raw * 10) / 10;
+    }
+
     function renderBoard() {
       const q = document.getElementById('search-input').value.trim().toLowerCase();
       const tbody = document.getElementById('board-tbody');
       const emptyEl = document.getElementById('empty-state');
-      const entries = Array.isArray(boardData.entries) ? boardData.entries : [];
+      const rawEntries = Array.isArray(boardData.entries) ? boardData.entries : [];
+      const entries = rawEntries
+        .map((e) => ({ ...e, score100: calcScore100(e.elapsedSec, e.hintsUsed) }))
+        .sort((a, b) => {
+          if (b.score100 !== a.score100) return b.score100 - a.score100;
+          if (a.hintsUsed !== b.hintsUsed) return a.hintsUsed - b.hintsUsed;
+          return a.elapsedSec - b.elapsedSec;
+        })
+        .map((e, i) => ({ ...e, rank: i + 1 }));
 
       document.getElementById('stat-count').textContent = `${entries.length} نفر`;
-      document.getElementById('stat-best').textContent = entries.length > 0 ? fmtSec(entries[0].effectiveSec) : '—';
-      const pm = Number(boardData.penaltyMinutes || 0);
-      document.getElementById('stat-rule').textContent =
-        pm > 0 ? `زمان کل + ${pm} دقیقه جریمه هر راهنمایی` : 'سریع‌ترین زمان کل';
+      document.getElementById('stat-best').textContent = entries.length > 0 ? `${entries[0].score100} / 100` : '—';
 
       if (boardData.updatedAt) {
         const dt = new Date(boardData.updatedAt);
@@ -339,7 +353,7 @@
             <td class="mono">${esc(e.studentId)}</td>
             <td class="mono">${fmtSec(e.elapsedSec)}</td>
             <td>${hBadge}</td>
-            <td class="mono" style="color:var(--gold); font-weight:800;">${fmtSec(e.effectiveSec)}</td>
+            <td class="mono" style="color:var(--gold); font-weight:800;">${e.score100} / 100</td>
           </tr>
         `;
       }).join('');
